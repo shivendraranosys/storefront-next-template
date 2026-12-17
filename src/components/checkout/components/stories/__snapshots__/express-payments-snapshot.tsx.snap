@@ -1,0 +1,951 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ExpressPayments stories snapshot > CustomSeparatorText story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or continue with card
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > Default story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > Disabled story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+        disabled=""
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+        disabled=""
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+        disabled=""
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+        disabled=""
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+        disabled=""
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > SeparatorAtTop story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > VenmoEligibility story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > VerticalLayout story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="grid grid-cols-1 gap-3"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > VerticalWithTopSeparator story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Express checkout
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+    <div
+      class="grid grid-cols-1 gap-3"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > WithPayPalSDKError story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+  </div>
+</div>
+`;
+
+exports[`ExpressPayments stories snapshot > WithPayPalSDKLoading story renders and matches snapshot 1`] = `
+<div>
+  <div
+    class="space-y-2"
+    data-testid="express-payments"
+  >
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+    >
+      <button
+        aria-label="Apple Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-foreground hover:bg-foreground/90 text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Apple Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Google Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-background hover:bg-muted text-foreground border-2 border-border hover:border-primary transition-colors rounded-lg flex items-center justify-center"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Google Pay"
+          class="flex-shrink-0 h-4 w-auto"
+          height="16"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+          width="48"
+        />
+      </button>
+      <button
+        aria-label="Amazon Pay"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive text-primary-foreground px-6 has-[>svg]:px-4 w-full h-12 bg-[#FFD814] hover:bg-[#F7CA00] border-[#FFD814] border-[1.5px] rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Amazon Pay"
+          class="h-5"
+          height="20"
+          src="https://m.media-amazon.com/images/G/01/AmazonPay/ux/squid_ink_pwa.svg"
+          style="object-fit: contain;"
+          width="62"
+        />
+      </button>
+      <button
+        aria-label="PayPal"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--paypal-gold)] hover:bg-[#FFB800] text-[#1F2937] border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="PayPal"
+          class="flex-shrink-0 h-4 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain;"
+        />
+      </button>
+      <button
+        aria-label="Venmo"
+        class="gap-2 whitespace-nowrap text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive px-6 has-[>svg]:px-4 w-full h-12 bg-[var(--venmo-blue)] hover:bg-[#2d7fb8] text-background border-0 rounded-lg flex items-center justify-center transition-colors"
+        data-size="lg"
+        data-slot="button"
+        data-variant="default"
+      >
+        <img
+          alt="Venmo"
+          class="flex-shrink-0 h-3 w-auto"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48L3N2Zz4="
+          style="object-fit: contain; filter: brightness(0) invert(1);"
+        />
+      </button>
+    </div>
+    <div
+      class="relative flex items-center py-2"
+    >
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+      <span
+        class="px-4 text-separator-foreground font-medium uppercase text-sm whitespace-nowrap"
+      >
+        Or
+      </span>
+      <div
+        class="flex-1 h-[2px] bg-separator"
+      />
+    </div>
+  </div>
+</div>
+`;

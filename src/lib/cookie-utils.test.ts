@@ -1,0 +1,604 @@
+/**
+ * Copyright 2026 Salesforce, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type { AppConfig } from '@/config';
+import {
+    getCookieNameWithSiteId,
+    getCookieConfig,
+    COOKIE_NAMESPACE_EXCLUSIONS,
+    parseAllCookies,
+    createCookie,
+} from './cookie-utils';
+import { mockBuildConfig } from '@/test-utils/config';
+// Mock getConfig
+vi.mock('@/config/get-config', () => ({
+    getConfig: vi.fn(),
+}));
+
+import { getConfig } from '@/config/get-config';
+
+describe('cookie-utils', () => {
+    const mockAppConfig = {
+        ...mockBuildConfig.app,
+        commerce: {
+            api: {
+                siteId: 'RefArch',
+                clientId: 'test-client',
+                organizationId: 'test-org',
+                shortCode: 'test123',
+                proxy: '/mobify/proxy/api',
+                callback: '/callback',
+                privateKeyEnabled: false,
+                registeredRefreshTokenExpirySeconds: undefined,
+                guestRefreshTokenExpirySeconds: undefined,
+            },
+            sites: [
+                {
+                    defaultSiteId: 'RefArch',
+                    defaultLocale: 'en-US',
+                    defaultCurrency: 'USD',
+                    supportedLocales: [],
+                    supportedCurrencies: [],
+                    cookies: {},
+                },
+            ],
+        },
+    };
+
+    describe('COOKIE_NAMESPACE_EXCLUSIONS', () => {
+        it('should contain expected excluded cookies', () => {
+            expect(COOKIE_NAMESPACE_EXCLUSIONS).toContain('dwsid');
+            expect(COOKIE_NAMESPACE_EXCLUSIONS).toBeInstanceOf(Array);
+        });
+    });
+
+    describe('getCookieNameWithSiteId', () => {
+        beforeEach(() => {
+            vi.stubGlobal('window', undefined);
+            vi.mocked(getConfig).mockReturnValue(mockAppConfig);
+        });
+
+        afterEach(() => {
+            vi.unstubAllGlobals();
+            vi.clearAllMocks();
+        });
+
+        it('should return excluded cookie names as-is', () => {
+            expect(getCookieNameWithSiteId('dwsid')).toBe('dwsid');
+        });
+
+        it('should namespace non-excluded cookies with siteId', () => {
+            expect(getCookieNameWithSiteId('refresh-token')).toBe('refresh-token_RefArch');
+            expect(getCookieNameWithSiteId('access-token')).toBe('access-token_RefArch');
+        });
+
+        it('should use getConfig to get siteId', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    api: {
+                        siteId: 'ClientSite',
+                    },
+                },
+            } as AppConfig);
+
+            expect(getCookieNameWithSiteId('refresh-token')).toBe('refresh-token_ClientSite');
+        });
+
+        it('should throw error when siteId is not available', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    api: {},
+                },
+            } as AppConfig);
+
+            expect(() => getCookieNameWithSiteId('refresh-token')).toThrow(
+                'siteId not available for cookie namespacing'
+            );
+        });
+
+        it('should handle cookies with special characters', () => {
+            expect(getCookieNameWithSiteId('my-cookie_name.v2')).toBe('my-cookie_name.v2_RefArch');
+        });
+
+        it('should handle empty string cookie name', () => {
+            expect(getCookieNameWithSiteId('')).toBe('_RefArch');
+        });
+
+        it('should work with different siteIds', () => {
+            vi.mocked(getConfig).mockReturnValueOnce({ commerce: { api: { siteId: 'Site1' } } } as AppConfig);
+            expect(getCookieNameWithSiteId('auth')).toBe('auth_Site1');
+
+            vi.mocked(getConfig).mockReturnValueOnce({ commerce: { api: { siteId: 'Site2' } } } as AppConfig);
+            expect(getCookieNameWithSiteId('auth')).toBe('auth_Site2');
+        });
+    });
+
+    describe('getCookieConfig', () => {
+        beforeEach(() => {
+            vi.mocked(getConfig).mockReturnValue(mockAppConfig);
+        });
+
+        afterEach(() => {
+            vi.clearAllMocks();
+        });
+
+        it('should return defaults when no options provided', () => {
+            const config = getCookieConfig();
+
+            expect(config).toEqual({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+            });
+        });
+
+        it('should merge provided options with defaults', () => {
+            const config = getCookieConfig({
+                httpOnly: true,
+                maxAge: 3600,
+            });
+
+            expect(config).toEqual({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+                httpOnly: true,
+                maxAge: 3600,
+            });
+        });
+
+        it('should allow overriding default values', () => {
+            const config = getCookieConfig({
+                path: '/custom',
+                sameSite: 'strict',
+                secure: false,
+            });
+
+            expect(config).toEqual({
+                path: '/custom',
+                sameSite: 'strict',
+                secure: false,
+            });
+        });
+
+        it('should apply domain from appConfig (highest priority)', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    sites: [
+                        {
+                            cookies: {
+                                domain: '.example.com',
+                            },
+                        },
+                    ],
+                },
+            } as AppConfig);
+
+            const config = getCookieConfig({});
+
+            expect(config).toEqual({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+                domain: '.example.com',
+            });
+        });
+
+        it('should override provided domain with appConfig domain', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    sites: [
+                        {
+                            cookies: {
+                                domain: '.env-domain.com',
+                            },
+                        },
+                    ],
+                },
+            } as AppConfig);
+
+            const config = getCookieConfig({
+                domain: '.code-domain.com',
+                path: '/custom',
+            });
+
+            expect(config).toEqual({
+                path: '/custom',
+                sameSite: 'lax',
+                secure: true,
+                domain: '.env-domain.com', // appConfig wins
+            });
+        });
+
+        it('should handle appConfig without cookie domain', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    sites: [
+                        {
+                            cookies: {},
+                        },
+                    ],
+                },
+            } as AppConfig);
+
+            const config = getCookieConfig({ domain: '.test.com' });
+
+            expect(config).toEqual({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+                domain: '.test.com',
+            });
+        });
+
+        it('should handle appConfig with empty string domain', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    sites: [
+                        {
+                            cookies: {
+                                domain: '',
+                            },
+                        },
+                    ],
+                },
+            } as AppConfig);
+
+            const config = getCookieConfig({ domain: '.test.com' });
+
+            // Empty string is falsy, so it doesn't override
+            expect(config).toEqual({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+                domain: '.test.com',
+            });
+        });
+
+        it('should handle appConfig without site or cookies properties', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    sites: [],
+                },
+            } as any);
+
+            const config = getCookieConfig({ httpOnly: true });
+
+            expect(config).toEqual({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+                httpOnly: true,
+            });
+        });
+
+        it('should preserve Date objects for expires', () => {
+            const expiryDate = new Date('2025-12-31');
+            const config = getCookieConfig({
+                expires: expiryDate,
+            });
+
+            expect(config.expires).toBe(expiryDate);
+            expect(config.expires).toBeInstanceOf(Date);
+        });
+
+        it('should handle all cookie attributes', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    sites: [
+                        {
+                            cookies: {
+                                domain: '.example.com',
+                            },
+                        },
+                    ],
+                },
+            } as AppConfig);
+
+            const expiryDate = new Date('2025-12-31');
+            const config = getCookieConfig({
+                path: '/api',
+                secure: false,
+                sameSite: 'none',
+                expires: expiryDate,
+                maxAge: 7200,
+                httpOnly: true,
+            });
+
+            expect(config).toEqual({
+                path: '/api',
+                secure: false,
+                sameSite: 'none',
+                expires: expiryDate,
+                maxAge: 7200,
+                httpOnly: true,
+                domain: '.example.com', // from appConfig
+            });
+        });
+
+        it('should work with undefined options', () => {
+            const config = getCookieConfig(undefined);
+
+            expect(config).toEqual({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+            });
+        });
+
+        it('should preserve custom properties from provided options', () => {
+            const config = getCookieConfig({
+                path: '/',
+                customProp: 'customValue',
+            } as any);
+
+            expect(config).toMatchObject({
+                path: '/',
+                sameSite: 'lax',
+                secure: true,
+                customProp: 'customValue',
+            });
+        });
+
+        it.each([
+            ['strict', 'strict' as const],
+            ['lax', 'lax' as const],
+            ['none', 'none' as const],
+        ])('should handle sameSite: %s', (_, sameSiteValue) => {
+            const config = getCookieConfig({
+                sameSite: sameSiteValue,
+            });
+
+            expect(config.sameSite).toBe(sameSiteValue);
+        });
+
+        it('should verify precedence order: appConfig > options > defaults', () => {
+            vi.mocked(getConfig).mockReturnValue({
+                commerce: {
+                    sites: [
+                        {
+                            cookies: {
+                                domain: '.appconfig.com',
+                            },
+                        },
+                    ],
+                },
+            } as AppConfig);
+
+            // Test all three levels of precedence
+            const config = getCookieConfig({
+                domain: '.options.com', // Will be overridden by appConfig
+                path: '/options', // Will override default
+                // secure not provided, will use default
+            });
+
+            expect(config).toEqual({
+                domain: '.appconfig.com', // HIGHEST: from appConfig
+                path: '/options', // MIDDLE: from options
+                secure: true, // LOWEST: from defaults
+                sameSite: 'lax', // LOWEST: from defaults
+            });
+        });
+
+        describe('design mode detection', () => {
+            const createMockContext = (isDesignMode: boolean) => ({
+                get: vi.fn(() => ({
+                    isDesignMode,
+                    isPreviewMode: false,
+                })),
+            });
+
+            it('should apply partitioned cookie attributes in design mode', () => {
+                const mockContext = createMockContext(true) as any;
+
+                const config = getCookieConfig({}, mockContext);
+
+                expect(config).toEqual({
+                    path: '/',
+                    sameSite: 'none',
+                    secure: true,
+                    partitioned: true,
+                });
+            });
+
+            it('should use normal defaults when not in design mode', () => {
+                const mockContext = createMockContext(false) as any;
+
+                const config = getCookieConfig({}, mockContext);
+
+                expect(config).toEqual({
+                    path: '/',
+                    sameSite: 'lax',
+                    secure: true,
+                });
+            });
+
+            it('should use normal defaults when context is not provided', () => {
+                const config = getCookieConfig({});
+
+                expect(config).toEqual({
+                    path: '/',
+                    sameSite: 'lax',
+                    secure: true,
+                });
+            });
+
+            it('should allow overriding design mode attributes with provided options', () => {
+                const mockContext = createMockContext(true) as any;
+
+                const config = getCookieConfig(
+                    {
+                        sameSite: 'strict',
+                        partitioned: false,
+                    },
+                    mockContext
+                );
+
+                expect(config).toEqual({
+                    path: '/',
+                    sameSite: 'strict',
+                    secure: true,
+                    partitioned: false,
+                });
+            });
+
+            it('should handle context.get returning undefined for modeDetection', () => {
+                const mockContext = {
+                    get: vi.fn(() => undefined),
+                } as any;
+
+                const config = getCookieConfig({}, mockContext);
+
+                expect(config).toEqual({
+                    path: '/',
+                    sameSite: 'lax',
+                    secure: true,
+                });
+            });
+
+            it('should handle mode detection without isDesignMode property', () => {
+                const mockContext = {
+                    get: vi.fn(() => ({
+                        // Missing isDesignMode property (undefined value)
+                        isDesignMode: undefined,
+                        isPreviewMode: false,
+                    })),
+                } as any;
+
+                const config = getCookieConfig({}, mockContext);
+
+                expect(config).toEqual({
+                    path: '/',
+                    sameSite: 'lax',
+                    secure: true,
+                });
+            });
+        });
+    });
+
+    describe('parseAllCookies', () => {
+        it('should return empty object for null cookie header', () => {
+            const result = parseAllCookies(null);
+            expect(result).toEqual({});
+        });
+
+        it('should return empty object for empty cookie header', () => {
+            const result = parseAllCookies('');
+            expect(result).toEqual({});
+        });
+
+        it('should parse a single cookie', () => {
+            const result = parseAllCookies('token=abc123');
+            expect(result).toEqual({ token: 'abc123' });
+        });
+
+        it('should parse multiple cookies', () => {
+            const result = parseAllCookies('token=abc123; user=john; count=42');
+            expect(result).toEqual({
+                token: 'abc123',
+                user: 'john',
+                count: '42',
+            });
+        });
+
+        it('should handle cookie values with equals sign', () => {
+            const result = parseAllCookies('token=base64==; other=value');
+            expect(result).toEqual({
+                token: 'base64==',
+                other: 'value',
+            });
+        });
+
+        it('should trim cookie parts but preserve spaces in keys and values', () => {
+            const result = parseAllCookies('token=abc123; user=john');
+            expect(result).toEqual({
+                token: 'abc123',
+                user: 'john',
+            });
+        });
+
+        it('should ignore empty cookie parts', () => {
+            const result = parseAllCookies('token=abc123;; ;user=john');
+            expect(result).toEqual({
+                token: 'abc123',
+                user: 'john',
+            });
+        });
+
+        it('should exclude cookies with empty values', () => {
+            const result = parseAllCookies('token=; user=john; empty=');
+            expect(result).toEqual({
+                user: 'john',
+            });
+        });
+    });
+
+    describe('createCookie', () => {
+        beforeEach(() => {
+            vi.mocked(getConfig).mockReturnValue(mockAppConfig);
+        });
+
+        afterEach(() => {
+            vi.clearAllMocks();
+        });
+
+        it('should parse a cookie value from a Cookie header', async () => {
+            const cookie = createCookie<string>('token', { path: '/' });
+            const value = await cookie.parse('token_RefArch=abc123; other=value');
+            expect(value).toBe('abc123');
+        });
+
+        it('should return null when cookie is not found', async () => {
+            const cookie = createCookie<string>('token', { path: '/' });
+            const value = await cookie.parse('other=value');
+            expect(value).toBeNull();
+        });
+
+        it('should return null for null cookie header', async () => {
+            const cookie = createCookie<string>('token', { path: '/' });
+            const value = await cookie.parse(null);
+            expect(value).toBeNull();
+        });
+
+        it('should serialize a cookie value to Set-Cookie header', async () => {
+            const cookie = createCookie<string>('token', { path: '/', secure: true, sameSite: 'lax' });
+            const header = await cookie.serialize('abc123');
+            expect(header).toContain('token_RefArch=abc123');
+            expect(header).toContain('Path=/');
+            expect(header).toContain('Secure');
+            expect(header).toContain('SameSite=Lax');
+        });
+
+        it('should serialize empty value for cookie deletion', async () => {
+            const cookie = createCookie<string>('token', { path: '/' });
+            const header = await cookie.serialize('');
+            expect(header).toContain('token_RefArch=');
+        });
+
+        it('should store values as-is without encoding', async () => {
+            const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.signature';
+            const cookie = createCookie<string>('cc-at', { path: '/' });
+            const header = await cookie.serialize(jwt);
+            expect(header).toContain(`cc-at_RefArch=${jwt}`);
+        });
+
+        it('should handle cookie values with equals signs', async () => {
+            const cookie = createCookie<string>('token', { path: '/' });
+            const value = await cookie.parse('token_RefArch=base64value==; other=x');
+            expect(value).toBe('base64value==');
+        });
+    });
+});
