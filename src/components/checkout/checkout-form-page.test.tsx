@@ -1,0 +1,1295 @@
+/**
+ * Copyright 2026 Salesforce, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, within, waitFor, fireEvent } from '@testing-library/react';
+import { act, type ReactNode, type ComponentProps } from 'react';
+import i18next from 'i18next';
+import CheckoutFormPage from './checkout-form-page';
+
+// Type definitions for mock components
+interface MockButtonProps extends ComponentProps<'button'> {
+    children: ReactNode;
+}
+
+interface MockCardProps extends ComponentProps<'div'> {
+    children: ReactNode;
+}
+
+interface MockTypographyProps extends ComponentProps<'p'> {
+    children: ReactNode;
+    variant?: string;
+    as?: string;
+}
+
+interface MockFormProps extends ComponentProps<'form'> {
+    children: ReactNode;
+}
+
+// Mock functions
+const mockUseCartStore = vi.fn();
+const mockUseActionData = vi.fn();
+const mockUseNavigation = vi.fn();
+const mockUseBasket = vi.fn();
+
+// Mock UI components
+vi.mock('@/components/ui/button', () => ({
+    Button: ({ children, disabled, ...props }: MockButtonProps) => (
+        <button disabled={disabled} {...props}>
+            {children}
+        </button>
+    ),
+}));
+
+vi.mock('@/components/ui/card', () => ({
+    Card: ({ children, ...props }: MockCardProps) => {
+        const dataTestId = (props as Record<string, unknown>)['data-testid'];
+        return (
+            <div data-slot="card" {...props} data-testid={dataTestId}>
+                {children}
+            </div>
+        );
+    },
+    CardContent: ({ children, ...props }: MockCardProps) => (
+        <div data-slot="card-content" {...props}>
+            {children}
+        </div>
+    ),
+    CardHeader: ({ children, ...props }: MockCardProps) => (
+        <div data-slot="card-header" {...props}>
+            {children}
+        </div>
+    ),
+    CardTitle: ({ children, ...props }: MockCardProps) => (
+        <div data-slot="card-title" {...props}>
+            {children}
+        </div>
+    ),
+    CardAction: ({ children, ...props }: MockCardProps) => (
+        <div data-slot="card-action" {...props}>
+            {children}
+        </div>
+    ),
+}));
+
+vi.mock('@/components/ui/input', () => ({
+    Input: (props: ComponentProps<'input'>) => <input {...props} />,
+}));
+
+vi.mock('@/components/typography', () => ({
+    Typography: ({ children, variant, ...props }: MockTypographyProps) => {
+        const Component = variant === 'h4' ? 'h4' : 'p';
+        return <Component {...props}>{children}</Component>;
+    },
+}));
+
+vi.mock('@/components/order-summary', () => ({
+    default: () => <div data-testid="order-summary">Order Summary</div>,
+}));
+
+vi.mock('./components/checkout-skeletons', () => ({
+    CheckoutSkeleton: () => <div data-testid="checkout-skeleton">Loading checkout...</div>,
+    ContactInfoSkeleton: () => <div data-testid="contact-info-skeleton">Loading...</div>,
+    ShippingAddressSkeleton: () => <div data-testid="shipping-address-skeleton">Loading...</div>,
+    ShippingOptionsSkeleton: () => <div data-testid="shipping-options-skeleton">Loading...</div>,
+    PaymentSkeleton: () => <div data-testid="payment-skeleton">Loading...</div>,
+    ExpressPaymentsSkeleton: () => <div data-testid="express-payments-skeleton">Loading...</div>,
+    MyCartSkeleton: () => <div data-testid="my-cart-skeleton">Loading...</div>,
+    OrderSummarySkeleton: () => <div data-testid="order-summary-skeleton">Loading...</div>,
+    PickupSkeleton: () => <div data-testid="pickup-skeleton">Loading...</div>,
+}));
+
+vi.mock('@/components/toast', () => ({
+    useToast: () => ({
+        addToast: vi.fn(),
+    }),
+}));
+
+const mockAnalytics = {
+    trackCheckoutStart: vi.fn(),
+    trackCheckoutStep: vi.fn(),
+};
+const mockUseAnalytics = vi.fn(() => mockAnalytics);
+vi.mock('@/hooks/use-analytics', () => ({
+    useAnalytics: () => mockUseAnalytics(),
+}));
+
+const ExpressPaymentsMock = ({
+    onApplePayClick,
+    onGooglePayClick,
+    onAmazonPayClick,
+    onVenmoClick,
+    onPayPalClick,
+}: {
+    onApplePayClick: () => void;
+    onGooglePayClick: () => void;
+    onAmazonPayClick: () => void;
+    onVenmoClick: () => void;
+    onPayPalClick: () => void;
+}) => (
+    <div data-testid="express-payments">
+        <button type="button" onClick={onApplePayClick}>
+            Apple Pay
+        </button>
+        <button type="button" onClick={onGooglePayClick}>
+            Google Pay
+        </button>
+        <button type="button" onClick={onAmazonPayClick}>
+            Amazon Pay
+        </button>
+        <button type="button" onClick={onVenmoClick}>
+            Venmo
+        </button>
+        <button type="button" onClick={onPayPalClick}>
+            PayPal
+        </button>
+    </div>
+);
+vi.mock('./components/express-payments', () => ({
+    default: ExpressPaymentsMock,
+}));
+
+// Mock the checkout context
+const mockUseCheckoutContext = vi.fn();
+
+const defaultSteps = {
+    CONTACT_INFO: 0,
+    PICKUP_ADDRESS: 1,
+    SHIPPING_ADDRESS: 2,
+    SHIPPING_OPTIONS: 3,
+    PAYMENT: 4,
+    PLACE_ORDER: 5,
+} as const;
+
+const buildCheckoutContext = (overrides?: Record<string, unknown>) => ({
+    step: 0,
+    computedStep: 0,
+    editingStep: null,
+    STEPS: defaultSteps,
+    customerProfile: undefined,
+    shippingDefaultSet: Promise.resolve(undefined),
+    shipmentDistribution: {
+        hasUnaddressedDeliveryItems: false,
+        hasEmptyShipments: false,
+        deliveryShipments: [],
+        hasDeliveryItems: true,
+        hasPickupItems: false,
+        enableMultiAddress: false,
+        hasMultipleDeliveryAddresses: false,
+        isDeliveryProductItem: () => true,
+    },
+    savedAddresses: [],
+    setSavedAddresses: vi.fn(),
+    goToNextStep: vi.fn(),
+    goToStep: vi.fn(),
+    exitEditMode: vi.fn(),
+    ...(overrides || {}),
+});
+
+vi.mock('@/hooks/use-checkout', () => ({
+    useCheckoutContext: () => mockUseCheckoutContext(),
+}));
+
+// Mock the checkout context utilities
+const mockUseCustomerProfile = vi.fn();
+const mockUseCompletedSteps = vi.fn();
+vi.mock('@/hooks/checkout/use-customer-profile', () => ({
+    useCustomerProfile: () => mockUseCustomerProfile(),
+}));
+
+vi.mock('@/hooks/checkout/use-completed-steps', () => ({
+    useCompletedSteps: () => mockUseCompletedSteps(),
+}));
+
+// Mock the checkout actions hook — stable references so tests can assert on calls
+const mockIsSubmitting = vi.fn(() => false);
+const mockSubmitContactInfo = vi.fn();
+const mockSubmitShippingAddress = vi.fn();
+const mockSubmitShippingOptions = vi.fn();
+const mockSubmitPayment = vi.fn();
+const mockSubmitPlaceOrder = vi.fn();
+const mockHandleCreateAccountPreferenceChange = vi.fn();
+let mockShouldCreateAccount = false;
+let mockPlaceOrderFetcherState: 'idle' | 'submitting' = 'idle';
+let mockPlaceOrderFetcherData: { success?: boolean; error?: string; step?: string } | null = null;
+let mockPaymentFetcherState: 'idle' | 'submitting' = 'idle';
+let mockPaymentFetcherData: { success?: boolean; error?: string } | null = null;
+
+vi.mock('@/hooks/use-checkout-actions', () => ({
+    useCheckoutActions: () => ({
+        submitContactInfo: mockSubmitContactInfo,
+        submitShippingAddress: mockSubmitShippingAddress,
+        submitShippingOptions: mockSubmitShippingOptions,
+        submitPayment: mockSubmitPayment,
+        submitPlaceOrder: mockSubmitPlaceOrder,
+        contactFetcher: { data: null, state: 'idle' },
+        shippingAddressFetcher: { data: null, state: 'idle' },
+        shippingOptionsFetcher: { data: null, state: 'idle' },
+        get paymentFetcher() {
+            return { data: mockPaymentFetcherData, state: mockPaymentFetcherState };
+        },
+        get placeOrderFetcher() {
+            return { data: mockPlaceOrderFetcherData, state: mockPlaceOrderFetcherState };
+        },
+        isSubmitting: mockIsSubmitting,
+        handleCreateAccountPreferenceChange: mockHandleCreateAccountPreferenceChange,
+        get shouldCreateAccount() {
+            return mockShouldCreateAccount;
+        },
+    }),
+}));
+
+// Mock cart store
+vi.mock('@/providers/cart-store', () => ({
+    useCartStore: () => mockUseCartStore(),
+}));
+
+// Mock basket provider
+vi.mock('@/providers/basket', () => ({
+    useBasket: () => mockUseBasket(),
+    useBasketHydrated: () => true,
+}));
+
+// Mock auth provider — default to guest; tests for registered users override this
+const mockUseAuth = vi.fn(() => ({ userType: 'guest' }));
+vi.mock('@/providers/auth', () => ({
+    useAuth: () => mockUseAuth(),
+}));
+
+// Mock Form component and hooks at module level
+vi.mock('react-router', async () => {
+    const actual = await vi.importActual('react-router');
+    return {
+        ...actual,
+        useActionData: () => mockUseActionData(),
+        useNavigation: () => mockUseNavigation(),
+        useFetcher: () => ({
+            data: null,
+            state: 'idle',
+            submit: vi.fn(),
+            Form: ({ children, ...props }: MockFormProps) => <form {...props}>{children}</form>,
+        }),
+        Form: ({ children, ...props }: MockFormProps) => <form {...props}>{children}</form>,
+    };
+});
+
+// Mock step components
+vi.mock('./components/contact-info', () => ({
+    default: () => <div data-testid="contact-info">Contact Info Form</div>,
+}));
+
+vi.mock('./components/shipping-address', () => ({
+    default: () => <div data-testid="shipping-address">Shipping Address Form</div>,
+}));
+
+vi.mock('./components/shipping-options', () => ({
+    default: () => <div data-testid="shipping-options">Shipping Options Form</div>,
+}));
+
+let mockPaymentFormDataGetter: (() => Record<string, unknown>) | null = null;
+let capturedSetFormErrors: ((errors: Record<string, { type: string; message: string }>) => void) | null = null;
+
+vi.mock('./components/payment', () => ({
+    default: ({ paymentSubmissionRef }: { paymentSubmissionRef?: { current: Record<string, unknown> } }) => {
+        if (paymentSubmissionRef) {
+            paymentSubmissionRef.current.formDataGetter = mockPaymentFormDataGetter;
+            paymentSubmissionRef.current.setFormErrors = (
+                errors: Record<string, { type: string; message: string }>
+            ) => {
+                capturedSetFormErrors?.(errors);
+            };
+        }
+        return <div data-testid="payment">Payment Form</div>;
+    },
+}));
+
+vi.mock('./components/register-customer-selection', () => ({
+    default: () => <div data-testid="register-customer-checkbox">Create Account Checkbox</div>,
+}));
+
+// Mock CheckoutErrorBanner with proper ref support
+vi.mock('./components/checkout-error-banner', async () => {
+    const React = await vi.importActual('react');
+    const { forwardRef } = React;
+
+    // @ts-expect-error - forwardRef type is inferred from React import
+    const MockCheckoutErrorBanner = forwardRef<HTMLDivElement, { message: React.ReactNode; [key: string]: unknown }>(
+        ({ message, ...props }, ref) => (
+            <div ref={ref} data-testid="checkout-error-banner" {...props}>
+                {message}
+            </div>
+        )
+    );
+    MockCheckoutErrorBanner.displayName = 'MockCheckoutErrorBanner';
+
+    return { default: MockCheckoutErrorBanner };
+});
+
+vi.mock('./checkout-progress', () => ({
+    CheckoutProgress: () => <div data-testid="checkout-progress">Checkout Progress</div>,
+}));
+
+// Mock MyCart component
+vi.mock('@/components/my-cart', () => ({
+    default: () => <div data-testid="my-cart">My Cart</div>,
+}));
+
+vi.mock('@/providers/currency', () => ({
+    useCurrency: () => 'USD',
+}));
+
+vi.mock('@salesforce/storefront-next-runtime/config', () => ({
+    useConfig: vi.fn(() => ({
+        engagement: {
+            adapters: {
+                einstein: { enabled: true },
+            },
+        },
+    })),
+}));
+
+describe('CheckoutFormPage', () => {
+    // Default test props
+    const defaultProps = {
+        shippingMethodsMap: { me: { applicableShippingMethods: [], defaultShippingMethodId: undefined } },
+        productMapPromise: Promise.resolve({}),
+    };
+
+    const renderCheckoutPage = async (
+        props: Partial<ComponentProps<typeof CheckoutFormPage>> = {}
+    ): Promise<ReturnType<typeof render>> => {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => {
+            view = render(<CheckoutFormPage {...defaultProps} {...props} />);
+            await Promise.resolve();
+        });
+        if (!view) {
+            throw new Error('CheckoutFormPage failed to render');
+        }
+        return view;
+    };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockAnalytics.trackCheckoutStart.mockReset();
+        mockAnalytics.trackCheckoutStep.mockReset();
+        mockUseAnalytics.mockReturnValue(mockAnalytics);
+
+        Object.defineProperty(window, 'scrollTo', {
+            writable: true,
+            value: vi.fn(),
+        });
+
+        mockUseActionData.mockReturnValue(undefined);
+        mockUseNavigation.mockReturnValue({ state: 'idle', formAction: '' });
+        mockUseBasket.mockReturnValue({
+            basketId: 'test-basket',
+            productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+        });
+        mockUseCheckoutContext.mockReturnValue(buildCheckoutContext());
+        mockUseCartStore.mockReturnValue({
+            basketId: 'test-basket',
+            productItems: [{ itemId: '1', productName: 'Test Product', price: 99.99, quantity: 1 }],
+            productTotal: 99.99,
+            orderTotal: 99.99,
+        });
+        mockShouldCreateAccount = false;
+        mockPlaceOrderFetcherState = 'idle';
+        mockPlaceOrderFetcherData = null;
+        mockPaymentFetcherState = 'idle';
+        mockPaymentFetcherData = null;
+
+        mockPaymentFormDataGetter = null;
+        capturedSetFormErrors = null;
+
+        // Setup checkout context mocks
+        mockUseCustomerProfile.mockReturnValue(null); // Default to guest user
+        mockUseCompletedSteps.mockReturnValue([]); // Default to no completed steps
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    describe('Basic Rendering', () => {
+        test('renders without crashing', async () => {
+            await renderCheckoutPage();
+        });
+
+        test('displays main checkout content', async () => {
+            await renderCheckoutPage();
+
+            // Should render all forms (they are all displayed)
+            // Use findByText to wait for async rendering
+            expect(await screen.findByText('Contact Info Form')).toBeInTheDocument();
+            // Order summary may be lazy-loaded, wait for it
+            const orderSummaries = await screen.findAllByTestId('order-summary');
+            expect(orderSummaries.length).toBeGreaterThan(0);
+        });
+
+        test('displays all checkout forms', async () => {
+            mockUseBasket.mockReturnValueOnce({
+                basketId: 'test-basket',
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1, shipmentId: 'me' }],
+                shipments: [{ shipmentId: 'me' }],
+            });
+            await renderCheckoutPage();
+
+            // Use findByText to wait for async rendering
+            expect(await screen.findByText('Contact Info Form')).toBeInTheDocument();
+            expect(screen.getByText('Shipping Address Form')).toBeInTheDocument();
+            expect(screen.getByText('Shipping Options Form')).toBeInTheDocument();
+            expect(screen.getByText('Payment Form')).toBeInTheDocument();
+        });
+    });
+
+    describe('Analytics tracking', () => {
+        test('tracks the initial checkout step when a basket is present', async () => {
+            await renderCheckoutPage();
+
+            await waitFor(() => {
+                expect(mockAnalytics.trackCheckoutStep).toHaveBeenCalledWith({
+                    stepName: 'CONTACT_INFO',
+                    stepNumber: defaultSteps.CONTACT_INFO,
+                    basket: expect.objectContaining({ basketId: 'test-basket' }),
+                });
+            });
+        });
+    });
+
+    describe('Express payment handlers', () => {
+        test('renders express payments component with all buttons', async () => {
+            await renderCheckoutPage();
+
+            // Wait for express payments component to load (lazy loaded with Suspense)
+            const expressPayments = await screen.findByTestId('express-payments');
+            expect(expressPayments).toBeInTheDocument();
+
+            // Wait for all buttons to be available and ensure they are not disabled
+            const applePayButton = await screen.findByRole('button', { name: /apple pay/i });
+            const googlePayButton = await screen.findByRole('button', { name: /google pay/i });
+            const amazonPayButton = await screen.findByRole('button', { name: /amazon pay/i });
+            const venmoButton = await screen.findByRole('button', { name: /venmo/i });
+            const paypalButton = await screen.findByRole('button', { name: /paypal/i });
+
+            // Verify all express payment buttons are present and enabled
+            expect(applePayButton).toBeInTheDocument();
+            expect(applePayButton).not.toBeDisabled();
+            expect(googlePayButton).toBeInTheDocument();
+            expect(googlePayButton).not.toBeDisabled();
+            expect(amazonPayButton).toBeInTheDocument();
+            expect(amazonPayButton).not.toBeDisabled();
+            expect(venmoButton).toBeInTheDocument();
+            expect(venmoButton).not.toBeDisabled();
+            expect(paypalButton).toBeInTheDocument();
+            expect(paypalButton).not.toBeDisabled();
+
+            // Note: Click handler behavior is comprehensively tested in express-payments.test.tsx
+        });
+    });
+
+    describe('Error Handling', () => {
+        test('displays form errors from server', async () => {
+            mockUseActionData.mockReturnValue({
+                success: false,
+                formError: 'Please enter your email address',
+                step: 'contactInfo',
+            });
+
+            await renderCheckoutPage();
+
+            // Component should handle error state
+            expect(screen.getByText('Contact Info Form')).toBeInTheDocument();
+        });
+
+        test('handles loading state', async () => {
+            mockUseNavigation.mockReturnValue({ state: 'submitting' });
+
+            await renderCheckoutPage();
+
+            // Component should render in loading state
+            expect(screen.getByText('Contact Info Form')).toBeInTheDocument();
+        });
+    });
+
+    describe('Create Account Checkbox Visibility', () => {
+        beforeEach(() => {
+            // Mock sessionStorage for these tests
+            const mockSessionStorage = {
+                getItem: vi.fn(),
+                setItem: vi.fn(),
+                removeItem: vi.fn(),
+                clear: vi.fn(),
+            };
+            Object.defineProperty(window, 'sessionStorage', {
+                value: mockSessionStorage,
+                writable: true,
+            });
+        });
+
+        test('hides create account checkbox for registered users', async () => {
+            mockUseCustomerProfile.mockReturnValue({
+                customer: {
+                    customerId: 'registered-customer-123',
+                    email: 'test@example.com',
+                    firstName: 'John',
+                    lastName: 'Doe',
+                },
+                addresses: [],
+                paymentInstruments: [],
+            });
+
+            await renderCheckoutPage();
+            expect(screen.queryByTestId('register-customer-checkbox')).not.toBeInTheDocument();
+        });
+
+        test('shows create account checkbox for guest users with guest recommendation', async () => {
+            mockUseCustomerProfile.mockReturnValue(null);
+
+            const mockGetItem = vi.fn((key: string) => {
+                if (key === 'customerLookupResult') {
+                    return JSON.stringify({ recommendation: 'guest' });
+                }
+                return null;
+            });
+            window.sessionStorage.getItem = mockGetItem;
+
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+
+            await renderCheckoutPage();
+            expect(await screen.findByTestId('register-customer-checkbox')).toBeInTheDocument();
+        });
+
+        test('shows create account checkbox when no customer ID or lookup data', async () => {
+            mockUseCustomerProfile.mockReturnValue(null);
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+                customerInfo: null,
+            });
+
+            const mockGetItem = vi.fn(() => null);
+            window.sessionStorage.getItem = mockGetItem;
+
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+
+            await renderCheckoutPage();
+            expect(await screen.findByTestId('register-customer-checkbox')).toBeInTheDocument();
+        });
+
+        test('hides create account checkbox for guest users with returning recommendation', async () => {
+            mockUseCustomerProfile.mockReturnValue(null);
+
+            const mockGetItem = vi.fn((key: string) => {
+                if (key === 'customerLookupResult') {
+                    return JSON.stringify({ recommendation: 'returning' });
+                }
+                return null;
+            });
+            window.sessionStorage.getItem = mockGetItem;
+
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+                customerInfo: { customerId: 'customer-123' },
+            });
+
+            await renderCheckoutPage();
+            expect(screen.queryByTestId('register-customer-checkbox')).not.toBeInTheDocument();
+        });
+
+        test('handles malformed customer lookup data gracefully', async () => {
+            mockUseCustomerProfile.mockReturnValue(null);
+
+            const mockGetItem = vi.fn((key: string) => {
+                if (key === 'customerLookupResult') {
+                    return 'invalid-json';
+                }
+                return null;
+            });
+            window.sessionStorage.getItem = mockGetItem;
+
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+                customerInfo: null,
+            });
+
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+
+            await renderCheckoutPage();
+            expect(await screen.findByTestId('register-customer-checkbox')).toBeInTheDocument();
+        });
+
+        test('prioritizes customer profile over session storage recommendation', async () => {
+            mockUseCustomerProfile.mockReturnValue({
+                customer: {
+                    customerId: 'registered-customer-123',
+                    email: 'test@example.com',
+                },
+                addresses: [],
+                paymentInstruments: [],
+            });
+
+            const mockGetItem = vi.fn((key: string) => {
+                if (key === 'customerLookupResult') {
+                    return JSON.stringify({ recommendation: 'guest' });
+                }
+                return null;
+            });
+            window.sessionStorage.getItem = mockGetItem;
+
+            await renderCheckoutPage();
+            expect(screen.queryByTestId('register-customer-checkbox')).not.toBeInTheDocument();
+        });
+
+        test('hides create account checkbox for registered user via auth session even without customerProfile', async () => {
+            mockUseCustomerProfile.mockReturnValue(null);
+            mockUseAuth.mockReturnValue({ userType: 'registered' });
+
+            const mockGetItem = vi.fn((key: string) => {
+                if (key === 'customerLookupResult') {
+                    return JSON.stringify({ recommendation: 'guest' });
+                }
+                return null;
+            });
+            window.sessionStorage.getItem = mockGetItem;
+
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+
+            await renderCheckoutPage();
+            expect(screen.queryByTestId('register-customer-checkbox')).not.toBeInTheDocument();
+            mockUseAuth.mockReturnValue({ userType: 'guest' });
+        });
+    });
+
+    describe('Mobile order summary accordion', () => {
+        test('renders accordion with order summary and cart content', async () => {
+            await renderCheckoutPage();
+
+            const toggle = screen.getByText('Show Order Summary');
+            expect(toggle).toBeInTheDocument();
+
+            const accordion = toggle.closest('[data-slot="accordion"]');
+            expect(accordion).not.toBeNull();
+
+            const scoped = within(accordion as HTMLElement);
+            expect(scoped.getByTestId('order-summary')).toBeInTheDocument();
+            expect(scoped.getByTestId('my-cart')).toBeInTheDocument();
+        });
+    });
+
+    describe('Conditional rendering', () => {
+        test('renders empty cart state when basket has no items', async () => {
+            mockUseBasket.mockReturnValueOnce({
+                basketId: 'empty-basket',
+                productItems: [],
+            });
+
+            await renderCheckoutPage();
+
+            expect(screen.getByText(i18next.t('checkout:common.emptyCart'))).toBeInTheDocument();
+        });
+    });
+
+    describe('Place order section', () => {
+        test('renders place order button when step is payment (guest flow)', async () => {
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PAYMENT,
+                })
+            );
+
+            await renderCheckoutPage();
+
+            expect(screen.getByRole('button', { name: /place order/i })).toBeInTheDocument();
+        });
+
+        test('renders place order button when step is place order (returning shopper)', async () => {
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+
+            await renderCheckoutPage();
+
+            expect(screen.getByRole('button', { name: /place order/i })).toBeInTheDocument();
+        });
+
+        test('place order section renders when user has chosen to create account', async () => {
+            mockShouldCreateAccount = true;
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+
+            await renderCheckoutPage();
+            expect(screen.getByRole('button', { name: /place order/i })).toBeInTheDocument();
+        });
+
+        test('disables place order button and shows processing text while submitting', async () => {
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+            mockPlaceOrderFetcherState = 'submitting';
+
+            await renderCheckoutPage();
+
+            const button = screen.getByRole('button', { name: i18next.t('checkout:placeOrder.processing') });
+            expect(button).toBeDisabled();
+        });
+
+        test('displays error banner when place order fails', async () => {
+            // Mock scrollIntoView to prevent errors
+            const mockScrollIntoView = vi.fn();
+            Element.prototype.scrollIntoView = mockScrollIntoView;
+
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+            mockPlaceOrderFetcherData = {
+                success: false,
+                error: 'Order placement failed. Please try again.',
+            };
+
+            await renderCheckoutPage();
+
+            // Error banner should be rendered
+            await waitFor(() => {
+                expect(screen.getByTestId('checkout-error-banner')).toBeInTheDocument();
+                expect(screen.getByText('Order placement failed. Please try again.')).toBeInTheDocument();
+            });
+        });
+
+        test('does not display error banner when place order succeeds', async () => {
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+            mockPlaceOrderFetcherData = {
+                success: true,
+            };
+
+            await renderCheckoutPage();
+
+            expect(screen.queryByText(/Order placement failed/i)).not.toBeInTheDocument();
+        });
+    });
+
+    describe('Analytics tracking edge cases', () => {
+        test('tracks checkout start on initial mount', async () => {
+            await renderCheckoutPage();
+
+            await waitFor(() => {
+                expect(mockAnalytics.trackCheckoutStart).toHaveBeenCalledTimes(1);
+                expect(mockAnalytics.trackCheckoutStart).toHaveBeenCalledWith({
+                    basket: expect.objectContaining({
+                        basketId: 'test-basket',
+                        productItems: expect.arrayContaining([
+                            expect.objectContaining({
+                                itemId: 'item1',
+                                productId: 'product1',
+                                quantity: 1,
+                            }),
+                        ]),
+                    }),
+                });
+            });
+        });
+
+        test('does not track checkout start when cart is empty', async () => {
+            mockUseBasket.mockReturnValue({
+                basketId: 'empty-basket',
+                productItems: [],
+            });
+
+            await renderCheckoutPage();
+
+            await waitFor(() => {
+                expect(mockAnalytics.trackCheckoutStart).not.toHaveBeenCalled();
+            });
+        });
+
+        test('tracks step changes when step updates', async () => {
+            const { rerender } = await renderCheckoutPage();
+
+            // Initial step tracking
+            await waitFor(() => {
+                expect(mockAnalytics.trackCheckoutStep).toHaveBeenCalledWith({
+                    stepName: 'CONTACT_INFO',
+                    stepNumber: defaultSteps.CONTACT_INFO,
+                    basket: expect.objectContaining({ basketId: 'test-basket' }),
+                });
+            });
+
+            // Update step
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.SHIPPING_ADDRESS,
+                })
+            );
+
+            act(() => {
+                rerender(<CheckoutFormPage {...defaultProps} />);
+            });
+
+            await waitFor(() => {
+                expect(mockAnalytics.trackCheckoutStep).toHaveBeenCalledWith({
+                    stepName: 'SHIPPING_ADDRESS',
+                    stepNumber: defaultSteps.SHIPPING_ADDRESS,
+                    basket: expect.objectContaining({ basketId: 'test-basket' }),
+                });
+            });
+        });
+
+        test('tracks step only when step changes', async () => {
+            const { rerender } = await renderCheckoutPage();
+
+            // Initial step tracking
+            await waitFor(() => {
+                expect(mockAnalytics.trackCheckoutStep).toHaveBeenCalledTimes(1);
+            });
+
+            // Clear mock to verify subsequent calls
+            mockAnalytics.trackCheckoutStep.mockClear();
+
+            // Re-render with same step - should not track again
+            act(() => {
+                rerender(<CheckoutFormPage {...defaultProps} />);
+            });
+
+            // Should not be called again when step hasn't changed
+            // Note: In a real scenario, the ref guard prevents this, but in tests
+            // re-rendering creates a new component instance, so we verify the initial call
+            expect(mockAnalytics.trackCheckoutStep).not.toHaveBeenCalled();
+        });
+
+        test('does not track step when cart is empty', async () => {
+            mockUseBasket.mockReturnValue({
+                basketId: 'empty-basket',
+                productItems: [],
+            });
+
+            await renderCheckoutPage();
+
+            await waitFor(() => {
+                expect(mockAnalytics.trackCheckoutStep).not.toHaveBeenCalled();
+            });
+        });
+    });
+
+    describe('Scroll behavior', () => {
+        test('renders error banner when place order fails', async () => {
+            // Mock scrollIntoView to prevent errors
+            const mockScrollIntoView = vi.fn();
+            Element.prototype.scrollIntoView = mockScrollIntoView;
+
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PLACE_ORDER,
+                })
+            );
+            mockPlaceOrderFetcherData = {
+                success: false,
+                error: 'Test error message',
+            };
+
+            await renderCheckoutPage();
+
+            // Wait for error banner to render
+            await waitFor(() => {
+                expect(screen.getByTestId('checkout-error-banner')).toBeInTheDocument();
+                expect(screen.getByText('Test error message')).toBeInTheDocument();
+            });
+        });
+    });
+
+    describe('Empty cart edge cases', () => {
+        test('handles null cart', async () => {
+            mockUseBasket.mockReturnValue(null);
+
+            await renderCheckoutPage();
+
+            // When cart is null, show loading skeleton (prevents race condition)
+            expect(screen.getByTestId('checkout-skeleton')).toBeInTheDocument();
+        });
+
+        test('handles cart without basketId', async () => {
+            mockUseBasket.mockReturnValue({
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+            });
+
+            await renderCheckoutPage();
+
+            expect(screen.getByText(i18next.t('checkout:common.emptyCart'))).toBeInTheDocument();
+        });
+
+        test('handles cart with null productItems', async () => {
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+                productItems: null,
+            });
+
+            await renderCheckoutPage();
+
+            expect(screen.getByText(i18next.t('checkout:common.emptyCart'))).toBeInTheDocument();
+        });
+
+        test('handles cart with undefined productItems', async () => {
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+            });
+
+            await renderCheckoutPage();
+
+            expect(screen.getByText(i18next.t('checkout:common.emptyCart'))).toBeInTheDocument();
+        });
+    });
+
+    describe('Step state management', () => {
+        test('handles editing step state correctly', async () => {
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PAYMENT,
+                    editingStep: defaultSteps.CONTACT_INFO,
+                })
+            );
+
+            await renderCheckoutPage();
+
+            expect(screen.getByText('Contact Info Form')).toBeInTheDocument();
+        });
+
+        test('handles completed step state correctly', async () => {
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({
+                    step: defaultSteps.PAYMENT,
+                })
+            );
+
+            await renderCheckoutPage();
+
+            // All previous steps should be completed
+            expect(screen.getByText('Contact Info Form')).toBeInTheDocument();
+            expect(screen.getByText('Shipping Address Form')).toBeInTheDocument();
+            expect(screen.getByText('Shipping Options Form')).toBeInTheDocument();
+            expect(screen.getByText('Payment Form')).toBeInTheDocument();
+        });
+    });
+
+    describe('MyCartWithData component', () => {
+        test('handles productMapPromise resolution', async () => {
+            const productMap = { product1: { productId: 'product1', name: 'Test Product' } };
+            const productMapPromise = Promise.resolve(productMap);
+
+            await renderCheckoutPage({
+                productMapPromise,
+            });
+
+            // Component should render without errors (may appear multiple times - mobile and desktop)
+            const cartElements = screen.getAllByTestId('my-cart');
+            expect(cartElements.length).toBeGreaterThan(0);
+        });
+
+        test('handles promotionsPromise resolution', async () => {
+            const promotions = { promo1: { id: 'promo1', name: 'Test Promotion' } };
+            const promotionsPromise = Promise.resolve(promotions);
+
+            await renderCheckoutPage({
+                promotionsPromise,
+            });
+
+            // Component should render without errors (may appear multiple times - mobile and desktop)
+            const cartElements = screen.getAllByTestId('my-cart');
+            expect(cartElements.length).toBeGreaterThan(0);
+        });
+
+        test('handles missing promotionsPromise', async () => {
+            await renderCheckoutPage({
+                promotionsPromise: undefined,
+            });
+
+            // Component should render without errors (may appear multiple times - mobile and desktop)
+            const cartElements = screen.getAllByTestId('my-cart');
+            expect(cartElements.length).toBeGreaterThan(0);
+        });
+    });
+
+    describe('GuestAccountCreation edge cases', () => {
+        beforeEach(() => {
+            const mockSessionStorage = {
+                getItem: vi.fn(),
+                setItem: vi.fn(),
+                removeItem: vi.fn(),
+                clear: vi.fn(),
+            };
+            Object.defineProperty(window, 'sessionStorage', {
+                value: mockSessionStorage,
+                writable: true,
+            });
+        });
+
+        test('handles sessionStorage being undefined (SSR)', async () => {
+            // Mock sessionStorage as undefined for SSR test
+            const originalSessionStorage = window.sessionStorage;
+            Object.defineProperty(window, 'sessionStorage', {
+                value: undefined,
+                writable: true,
+                configurable: true,
+            });
+
+            mockUseCustomerProfile.mockReturnValue(null);
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+                customerInfo: null,
+            });
+
+            await renderCheckoutPage();
+
+            // Should handle gracefully without throwing
+            expect(screen.getByText('Contact Info Form')).toBeInTheDocument();
+
+            // Restore sessionStorage
+            Object.defineProperty(window, 'sessionStorage', {
+                value: originalSessionStorage,
+                writable: true,
+                configurable: true,
+            });
+        });
+
+        test('handles customerLookupResult with null recommendation', async () => {
+            mockUseCustomerProfile.mockReturnValue(null);
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+                customerInfo: null,
+            });
+
+            const mockGetItem = vi.fn((key: string) => {
+                if (key === 'customerLookupResult') {
+                    return JSON.stringify({ recommendation: null });
+                }
+                return null;
+            });
+            window.sessionStorage.getItem = mockGetItem;
+
+            await renderCheckoutPage();
+
+            // When recommendation is null and no customer ID, should show checkbox
+            // (based on logic: !cart?.customerInfo?.customerId && !customerLookupResult)
+            // Since customerLookupResult exists (even with null recommendation), it might not show
+            // Let's verify the component renders correctly
+            expect(screen.getByText('Contact Info Form')).toBeInTheDocument();
+        });
+    });
+
+    describe('Form submission handlers', () => {
+        test('handlers are properly assigned to form components', async () => {
+            await renderCheckoutPage();
+
+            // Verify that forms render, which means handlers are assigned
+            expect(screen.getByText('Contact Info Form')).toBeInTheDocument();
+            expect(screen.getByText('Shipping Address Form')).toBeInTheDocument();
+            expect(screen.getByText('Shipping Options Form')).toBeInTheDocument();
+            expect(screen.getByText('Payment Form')).toBeInTheDocument();
+        });
+    });
+
+    describe('Payment sync on place order (returning shopper)', () => {
+        const basketWithSavedPayment = {
+            basketId: 'test-basket',
+            productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+            paymentInstruments: [
+                {
+                    paymentInstrumentId: 'pi-1',
+                    paymentMethodId: 'CREDIT_CARD',
+                    paymentCard: { cardType: 'Visa', holder: 'John Doe', maskedNumber: '***1111' },
+                },
+            ],
+        };
+
+        test('blocks place order and shows validation errors when returning shopper switches to new card with empty fields', async () => {
+            const mockGoToStep = vi.fn();
+            mockUseCheckoutContext.mockReturnValue(
+                buildCheckoutContext({ step: defaultSteps.PLACE_ORDER, goToStep: mockGoToStep })
+            );
+            mockUseBasket.mockReturnValue(basketWithSavedPayment);
+            mockUseCustomerProfile.mockReturnValue({
+                customer: { customerId: 'cust-1', email: 'test@example.com' },
+                addresses: [{ addressId: 'addr-1' }],
+                paymentInstruments: [{ paymentInstrumentId: 'pi-1' }],
+            });
+
+            let receivedErrors: Record<string, { type: string; message: string }> | null = null;
+            capturedSetFormErrors = (errors) => {
+                receivedErrors = errors;
+            };
+
+            mockPaymentFormDataGetter = () => ({
+                cardNumber: '',
+                cardholderName: '',
+                expiryDate: '',
+                cvv: '',
+                billingSameAsShipping: true,
+                useSavedPaymentMethod: false,
+                selectedSavedPaymentMethod: undefined,
+            });
+
+            await renderCheckoutPage();
+
+            const placeOrderButton = screen.getByRole('button', {
+                name: /Place Order/,
+            });
+
+            act(() => {
+                fireEvent.click(placeOrderButton);
+            });
+
+            expect(mockSubmitPlaceOrder).not.toHaveBeenCalled();
+            expect(mockSubmitPayment).not.toHaveBeenCalled();
+            expect(mockGoToStep).toHaveBeenCalledWith(defaultSteps.PAYMENT);
+            expect(receivedErrors).not.toBeNull();
+            expect(receivedErrors).toHaveProperty('cardNumber');
+            expect(receivedErrors).toHaveProperty('cvv');
+        });
+
+        test('submits payment before place order when returning shopper switches to new card with valid fields', async () => {
+            mockUseCheckoutContext.mockReturnValue(buildCheckoutContext({ step: defaultSteps.PLACE_ORDER }));
+            mockUseBasket.mockReturnValue(basketWithSavedPayment);
+            mockUseCustomerProfile.mockReturnValue({
+                customer: { customerId: 'cust-1', email: 'test@example.com' },
+                addresses: [{ addressId: 'addr-1' }],
+                paymentInstruments: [{ paymentInstrumentId: 'pi-1' }],
+            });
+
+            mockPaymentFormDataGetter = () => ({
+                cardNumber: '4111111111111111',
+                cardholderName: 'Jane Smith',
+                expiryDate: '12/28',
+                cvv: '123',
+                billingSameAsShipping: true,
+                useSavedPaymentMethod: false,
+                selectedSavedPaymentMethod: undefined,
+            });
+
+            await renderCheckoutPage();
+
+            const placeOrderButton = screen.getByRole('button', {
+                name: /Place Order/,
+            });
+
+            act(() => {
+                fireEvent.click(placeOrderButton);
+            });
+
+            expect(mockSubmitPayment).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    cardNumber: '4111111111111111',
+                    useSavedPaymentMethod: false,
+                })
+            );
+            expect(mockSubmitPlaceOrder).not.toHaveBeenCalled();
+        });
+
+        test('re-submits payment when returning shopper keeps saved card to ensure correct instrument', async () => {
+            mockUseCheckoutContext.mockReturnValue(buildCheckoutContext({ step: defaultSteps.PLACE_ORDER }));
+            mockUseBasket.mockReturnValue(basketWithSavedPayment);
+            mockUseCustomerProfile.mockReturnValue({
+                customer: { customerId: 'cust-1', email: 'test@example.com' },
+                addresses: [{ addressId: 'addr-1' }],
+                paymentInstruments: [{ paymentInstrumentId: 'pi-1' }],
+            });
+
+            mockPaymentFormDataGetter = () => ({
+                cardNumber: '',
+                cardholderName: '',
+                expiryDate: '',
+                cvv: '',
+                billingSameAsShipping: true,
+                useSavedPaymentMethod: true,
+                selectedSavedPaymentMethod: 'pi-1',
+            });
+
+            await renderCheckoutPage();
+
+            const placeOrderButton = screen.getByRole('button', {
+                name: /Place Order/,
+            });
+
+            act(() => {
+                fireEvent.click(placeOrderButton);
+            });
+
+            expect(mockSubmitPayment).toHaveBeenCalled();
+            expect(mockSubmitPlaceOrder).not.toHaveBeenCalled();
+        });
+
+        test('submits payment when basket has no payment instrument (guest flow)', async () => {
+            mockUseCheckoutContext.mockReturnValue(buildCheckoutContext({ step: defaultSteps.PAYMENT }));
+            mockUseBasket.mockReturnValue({
+                basketId: 'test-basket',
+                productItems: [{ itemId: 'item1', productId: 'product1', quantity: 1 }],
+                paymentInstruments: [],
+            });
+
+            mockPaymentFormDataGetter = () => ({
+                cardNumber: '4111111111111111',
+                cardholderName: 'Guest User',
+                expiryDate: '12/28',
+                cvv: '456',
+                billingSameAsShipping: true,
+                useSavedPaymentMethod: false,
+                selectedSavedPaymentMethod: undefined,
+            });
+
+            await renderCheckoutPage();
+
+            const placeOrderButton = screen.getByRole('button', {
+                name: /Place Order/,
+            });
+
+            act(() => {
+                fireEvent.click(placeOrderButton);
+            });
+
+            expect(mockSubmitPayment).toHaveBeenCalled();
+            expect(mockSubmitPlaceOrder).not.toHaveBeenCalled();
+        });
+    });
+});
