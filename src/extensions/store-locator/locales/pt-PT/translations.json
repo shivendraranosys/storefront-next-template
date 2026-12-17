@@ -1,0 +1,74 @@
+{
+    "footer": {
+        "links": {
+            "storeLocator": "Store Locator"
+        }
+    },
+    "storeLocator": {
+        "selection": {
+            "unknown": "Não foi possível confirmar o resultado. Tente novamente para verificar a preferência atual.",
+            "clearing": "A remover a sua loja preferida…",
+            "saving": "A guardar a loja…",
+            "error": "Não foi possível guardar a loja. A loja anterior mantém-se. Tente novamente.",
+            "retry": "Tentar novamente",
+            "checking": "A verificar a sua loja preferida…"
+        },
+        "title": "Find a Store",
+        "description": "Search for stores by country and postal code or use your current location.",
+        "form": {
+            "searchFormAriaLabel": "Store search form",
+            "countryLabel": "Country",
+            "selectCountry": "Select a country",
+            "selectCountryValidation": "Select a country.",
+            "postalCodeLabel": "Postal Code",
+            "postalCodePlaceholder": "Enter postal code",
+            "postalCodeValidation": "Enter a postal code.",
+            "findButton": "Find",
+            "or": "Or",
+            "useMyLocationButton": "Use My Location"
+        },
+        "trigger": {
+            "ariaLabel": "Find a Store",
+            "openAriaLabel": "Open Find a Store",
+            "chooseAriaLabel": "Escolha uma loja",
+            "selectedAriaLabel": "Altere a sua loja: {{storeName}}, {{postalCode}}",
+            "selectedWithoutPostalAriaLabel": "Altere a sua loja: {{storeName}}"
+        },
+        "homePrompt": {
+            "title": "Escolha a sua loja",
+            "description": "Escolha uma loja preferida para a guardar. Pode alterá-la a qualquer momento.",
+            "open": "Escolher uma loja",
+            "dismiss": "Agora não"
+        },
+        "sheet": {
+            "closeAriaLabel": "Close store locator"
+        },
+        "list": {
+            "geoError": "To use your location, enable location sharing.",
+            "noResults": "Sorry, there are no locations in this area.",
+            "statusInput": "Viewing stores within {{distanceText}} of {{postal}} in {{countryName}}",
+            "statusLocation": "Viewing stores near your location",
+            "loadMoreButton": "Load More",
+            "fetchError": "Something went wrong. Try again!"
+        },
+        "details": {
+            "phoneLabel": "Phone:",
+            "emailLabel": "Email:",
+            "storeDetailsTitle": "Store Details",
+            "storeHoursTitle": "Store Hours",
+            "distanceAway": "{{distance}} {{unit}} away"
+        },
+        "address": {
+            "multilineFormat": "{{address1}}\n{{city}}, {{stateCode}} {{postalCode}}",
+            "singleLineFormat": "{{address1}}, {{city}}, {{stateCode}} {{postalCode}}"
+        },
+        "degraded": {
+            "title": "As informações específicas da loja não estão disponíveis.",
+            "transient": "Pode continuar a ver produtos. Os preços, a disponibilidade e o checkout ficam indisponíveis até podermos confirmar a sua loja. O seu cesto e a loja guardada não foram alterados.",
+            "conflict": "As definições da sua loja precisam de atenção. Pode continuar a ver produtos, mas os preços, a disponibilidade e o checkout estão indisponíveis. Tentar novamente não altera a sua loja nem o seu cesto.",
+            "pendingConfirmation": "Uma mudança de loja aguarda a sua confirmação. Pode continuar a ver produtos, mas os preços, a disponibilidade e o checkout estão indisponíveis. Tentar novamente não confirma a mudança.",
+            "retry": "Tentar novamente",
+            "retryWait": "Tente novamente dentro de {{wait}}"
+        }
+    }
+}

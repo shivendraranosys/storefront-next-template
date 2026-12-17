@@ -1,0 +1,74 @@
+{
+    "footer": {
+        "links": {
+            "storeLocator": "Store Locator"
+        }
+    },
+    "storeLocator": {
+        "selection": {
+            "unknown": "Resultatet kunne ikke bekreftes. Prøv igjen for å kontrollere ditt nåværende butikkvalg.",
+            "clearing": "Fjerner din foretrukne butikk…",
+            "saving": "Lagrer butikken din…",
+            "error": "Butikken kunne ikke lagres. Den forrige butikken din er uendret. Prøv igjen.",
+            "retry": "Prøv igjen",
+            "checking": "Kontrollerer din foretrukne butikk…"
+        },
+        "title": "Find a Store",
+        "description": "Search for stores by country and postal code or use your current location.",
+        "form": {
+            "searchFormAriaLabel": "Store search form",
+            "countryLabel": "Country",
+            "selectCountry": "Select a country",
+            "selectCountryValidation": "Select a country.",
+            "postalCodeLabel": "Postal Code",
+            "postalCodePlaceholder": "Enter postal code",
+            "postalCodeValidation": "Enter a postal code.",
+            "findButton": "Find",
+            "or": "Or",
+            "useMyLocationButton": "Use My Location"
+        },
+        "trigger": {
+            "ariaLabel": "Find a Store",
+            "openAriaLabel": "Open Find a Store",
+            "chooseAriaLabel": "Velg en butikk",
+            "selectedAriaLabel": "Bytt butikk: {{storeName}}, {{postalCode}}",
+            "selectedWithoutPostalAriaLabel": "Bytt butikk: {{storeName}}"
+        },
+        "homePrompt": {
+            "title": "Velg din butikk",
+            "description": "Velg en foretrukket butikk for å lagre den. Du kan endre den når som helst.",
+            "open": "Velg en butikk",
+            "dismiss": "Ikke nå"
+        },
+        "sheet": {
+            "closeAriaLabel": "Close store locator"
+        },
+        "list": {
+            "geoError": "To use your location, enable location sharing.",
+            "noResults": "Sorry, there are no locations in this area.",
+            "statusInput": "Viewing stores within {{distanceText}} of {{postal}} in {{countryName}}",
+            "statusLocation": "Viewing stores near your location",
+            "loadMoreButton": "Load More",
+            "fetchError": "Something went wrong. Try again!"
+        },
+        "details": {
+            "phoneLabel": "Phone:",
+            "emailLabel": "Email:",
+            "storeDetailsTitle": "Store Details",
+            "storeHoursTitle": "Store Hours",
+            "distanceAway": "{{distance}} {{unit}} away"
+        },
+        "address": {
+            "multilineFormat": "{{address1}}\n{{city}}, {{stateCode}} {{postalCode}}",
+            "singleLineFormat": "{{address1}}, {{city}}, {{stateCode}} {{postalCode}}"
+        },
+        "degraded": {
+            "title": "Butikkspesifikk informasjon er ikke tilgjengelig.",
+            "transient": "Du kan fortsette å se på produkter. Priser, tilgjengelighet og kasse er utilgjengelige til vi kan bekrefte butikken din. Handlekurven og lagret butikk er uendret.",
+            "conflict": "Butikkinnstillingene dine trenger oppmerksomhet. Du kan fortsette å se på produkter, men priser, tilgjengelighet og kasse er utilgjengelige. Nytt forsøk endrer ikke butikken eller handlekurven.",
+            "pendingConfirmation": "Et butikkbytte venter på bekreftelsen din. Du kan fortsette å se på produkter, men priser, tilgjengelighet og kasse er utilgjengelige. Nytt forsøk bekrefter ikke endringen.",
+            "retry": "Prøv igjen",
+            "retryWait": "Prøv igjen om {{wait}}"
+        }
+    }
+}

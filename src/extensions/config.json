@@ -1,0 +1,90 @@
+{
+    "extensions": {
+        "SFDC_EXT_APPOINTMENT_SCHEDULING": {
+            "name": "Appointment Scheduling",
+            "description": "Enables shoppers to book in-store appointments via Salesforce Scheduler (Core) or the CAP Custom SCAPI extension.",
+            "folder": "appointment-scheduling",
+            "dependencies": []
+        },
+        "SFDC_EXT_STORE_LOCATOR": {
+            "name": "Store Locator",
+            "description": "Enables a shopper to find a store based on a given location.",
+            "installationInstructions": "instructions/install-store-locator.mdc",
+            "uninstallationInstructions": "instructions/uninstall-store-locator.mdc",
+            "folder": "store-locator",
+            "dependencies": []
+        },
+        "SFDC_EXT_SHOP_BY_STORE": {
+            "name": "Shop by Store",
+            "description": "Provides storefront presentation components for store-aware shopping experiences.",
+            "folder": "shop-by-store",
+            "dependencies": ["SFDC_EXT_STORE_LOCATOR"],
+            "defaultOn": false
+        },
+        "SFDC_EXT_BOPIS": {
+            "name": "Buy Online Pickup In Store",
+            "description": "Enables a shopper to order online and pick up their order at a physical store. Requires the Store Locator and Multiship extensions to be installed.",
+            "installationInstructions": "instructions/install-buy-online-pickup-in-store.mdc",
+            "uninstallationInstructions": "instructions/uninstall-buy-online-pickup-in-store.mdc",
+            "folder": "bopis",
+            "dependencies": ["SFDC_EXT_STORE_LOCATOR", "SFDC_EXT_MULTISHIP"]
+        },
+        "SFDC_EXT_MULTISHIP": {
+            "name": "Multiship",
+            "description": "Enables shoppers to ship items to multiple different addresses in a single order.",
+            "installationInstructions": "instructions/install-multiship.mdc",
+            "uninstallationInstructions": "instructions/uninstall-multiship.mdc",
+            "folder": "multiship"
+        },
+        "SFDC_EXT_BNPL": {
+            "name": "(Demo) Buy Now Pay Later",
+            "description": "Renders an inline installment message and a payment-schedule modal on the PDP. Ships with mock fixtures; replace the bodies of the API functions to integrate a real provider (PayPal, Klarna, Affirm, etc.).",
+            "folder": "bnpl",
+            "dependencies": []
+        },
+        "SFDC_EXT_CUSTOMER_PREFERENCES": {
+            "name": "(Demo) Customer Preferences",
+            "description": "Enables shoppers to manage interests and shopping preferences from their account page.",
+            "folder": "customer-preferences"
+        },
+        "SFDC_EXT_RATINGS_REVIEWS": {
+            "name": "(Demo) Ratings & Reviews",
+            "description": "Renders customer reviews on the PDP, the rating summary on the cart-item modal, and the per-line rate-and-review CTA on order detail. Ships with mock fixtures; replace the bodies of the API functions to integrate a real provider (Bazaarvoice, PowerReviews, Yotpo, Trustpilot, etc.).",
+            "folder": "ratings-reviews"
+        },
+        "SFDC_EXT_PRODUCT_CONTENT": {
+            "name": "(Demo) Product Content",
+            "description": "Renders three PDP surfaces backed by editorial / CMS-style content: a returns & warranty card with a 'View Policies' modal, an 'Ask assistant' FAQ, and the merchant-customizable collapsible sections (Materials, Usage Instructions, Care Instructions, Specifications). Ships with mock fixtures; replace the bodies of the API functions to integrate a real CMS, PIM, or Page Designer-backed content service.",
+            "folder": "product-content",
+            "dependencies": []
+        },
+        "SFDC_EXT_SHIPPING_DELIVERY": {
+            "name": "Shipping & Delivery",
+            "description": "Renders a SCAPI-backed delivery estimator on the PDP.",
+            "folder": "shipping-delivery",
+            "dependencies": []
+        },
+        "SFDC_EXT_DELIVERY_SLOTS": {
+            "name": "Delivery Slot Scheduling",
+            "description": "Surfaces Salesforce Scheduler delivery windows as a shipping-step selector in checkout. Shoppers choose a home-delivery window after entering their address; availability is checked against delivery-zone ServiceTerritories with postal code coverage. Requires Salesforce Scheduler (Core org) provisioning — see docs/README-CONFIG.md.",
+            "folder": "delivery-slots",
+            "dependencies": []
+        },
+        "SFDC_EXT_GRAPHQL_TRANSPORT_HTTP": {
+            "name": "GraphQL BFF (developer preview)",
+            "description": "Adds the whole GraphQL Backend for Frontend: the engine, in-process execute, the /api/graphql endpoint and the /api/v1/sessions headless session API. Developer preview.",
+            "folder": "graphql-transport-http",
+            "uninstallationInstructions": "instructions/uninstall-graphql-transport-http.mjs",
+            "files": [
+                "docs/README-GRAPHQL.md",
+                "docs/README-GRAPHQL-CUSTOMIZATION.md",
+                "docs/README-GRAPHQL-DEPLOYMENT.md",
+                "docs/README-GRAPHQL-AUTH.md",
+                "docs/README-GRAPHQL-SECURITY.md",
+                "docs/README-GRAPHQL-GETTINGSTARTED.md"
+            ],
+            "defaultOn": false,
+            "enabled": false
+        }
+    }
+}

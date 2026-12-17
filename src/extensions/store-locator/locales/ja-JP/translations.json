@@ -1,0 +1,74 @@
+{
+    "footer": {
+        "links": {
+            "storeLocator": "Store Locator"
+        }
+    },
+    "storeLocator": {
+        "selection": {
+            "unknown": "保存結果を確認できませんでした。再試行して現在の店舗設定を確認してください。",
+            "clearing": "優先店舗を解除しています…",
+            "saving": "店舗を保存しています…",
+            "error": "店舗を保存できませんでした。以前の店舗は変更されていません。もう一度お試しください。",
+            "retry": "再試行",
+            "checking": "優先店舗を確認しています…"
+        },
+        "title": "Find a Store",
+        "description": "Search for stores by country and postal code or use your current location.",
+        "form": {
+            "searchFormAriaLabel": "Store search form",
+            "countryLabel": "Country",
+            "selectCountry": "Select a country",
+            "selectCountryValidation": "Select a country.",
+            "postalCodeLabel": "Postal Code",
+            "postalCodePlaceholder": "Enter postal code",
+            "postalCodeValidation": "Enter a postal code.",
+            "findButton": "Find",
+            "or": "Or",
+            "useMyLocationButton": "Use My Location"
+        },
+        "trigger": {
+            "ariaLabel": "Find a Store",
+            "openAriaLabel": "Open Find a Store",
+            "chooseAriaLabel": "店舗を選択",
+            "selectedAriaLabel": "店舗を変更: {{storeName}}、{{postalCode}}",
+            "selectedWithoutPostalAriaLabel": "店舗を変更: {{storeName}}"
+        },
+        "homePrompt": {
+            "title": "店舗を選択",
+            "description": "優先する店舗を選んで保存できます。いつでも変更できます。",
+            "open": "店舗を選択",
+            "dismiss": "今はしない"
+        },
+        "sheet": {
+            "closeAriaLabel": "Close store locator"
+        },
+        "list": {
+            "geoError": "To use your location, enable location sharing.",
+            "noResults": "Sorry, there are no locations in this area.",
+            "statusInput": "Viewing stores within {{distanceText}} of {{postal}} in {{countryName}}",
+            "statusLocation": "Viewing stores near your location",
+            "loadMoreButton": "Load More",
+            "fetchError": "Something went wrong. Try again!"
+        },
+        "details": {
+            "phoneLabel": "Phone:",
+            "emailLabel": "Email:",
+            "storeDetailsTitle": "Store Details",
+            "storeHoursTitle": "Store Hours",
+            "distanceAway": "{{distance}} {{unit}} away"
+        },
+        "address": {
+            "multilineFormat": "{{address1}}\n{{city}}, {{stateCode}} {{postalCode}}",
+            "singleLineFormat": "{{address1}}, {{city}}, {{stateCode}} {{postalCode}}"
+        },
+        "degraded": {
+            "title": "店舗固有の情報を利用できません。",
+            "transient": "商品の閲覧は続けられます。店舗を確認できるまで、価格、在庫状況、チェックアウトはご利用いただけません。カートと保存済みの店舗は変更されません。",
+            "conflict": "店舗設定の確認が必要です。商品の閲覧は続けられますが、価格、在庫状況、チェックアウトはご利用いただけません。再試行しても店舗やカートは変更されません。",
+            "pendingConfirmation": "店舗の変更が確認待ちです。商品の閲覧は続けられますが、価格、在庫状況、チェックアウトはご利用いただけません。再試行しても変更は確定されません。",
+            "retry": "再試行",
+            "retryWait": "{{wait}}後に再試行してください"
+        }
+    }
+}

@@ -1,0 +1,89 @@
+# ============================================================================
+# IMPORTANT: This .gitignore is synced to the mirror repository.
+# DO NOT consolidate it to the monorepo root!
+# ============================================================================
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+release-artifacts/
+.react-router/
+*.tsbuildinfo
+
+# Environment variables (keep .env.default)
+.env
+.env.local
+.env.*.local
+# Per-vertical dev env files (may hold instance secrets)
+.env.luxury
+.env.footwear
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Coverage
+coverage/
+*.lcov
+.nyc_output
+
+# Storybook
+storybook-static/
+.storybook/.static-assets/
+.storybook/tests/generated-stories/
+
+# GraphQL schema contract: a pending breaking-change decision (the committed contract is schema.graphql)
+src/graphql/generated/schema.draft.graphql
+src/graphql/generated/schema.exceptions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Vitest
+.vitest/
+
+# Site audit workspaces (`sfnext audit`): collected evidence and reports for this machine
+.site-audit/
+
+# Workspace configuration and packages (monorepo only - included in mirror repo)
+# In monorepo: Ignored (created temporarily for syncing)
+# In mirror repo: Tracked (needed for standalone workspace)
+packages/
+pnpm-workspace.yaml
+
+# Ignore local Claude md file
+Claude.local.md
+
+dw.json
+
+# Generated per-vertical tsconfigs (see scripts/internal/generate-vertical-tsconfig.mjs).
+# tsconfig.json (fashion/default) is checked in; non-default verticals are
+# generated on demand by `typecheck:<vertical>`.
+/tsconfig.minimal.json
+/tsconfig.cosmetic.json
+/tsconfig.foundations.json
+/tsconfig.footwear.json
+/tsconfig.furniture.json
+/tsconfig.luxury.json
+/tsconfig.grocery.json
+# Fashion uses the generated config to exclude inactive verticals consistently.
+/tsconfig.fashion.json
+.env.fashion
+.env.cosmetic
+.vercel
+.env*

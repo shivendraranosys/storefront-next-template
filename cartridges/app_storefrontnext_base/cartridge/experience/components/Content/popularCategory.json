@@ -1,0 +1,50 @@
+{
+    "name": "Category Card",
+    "description": "Displays a single category card with image, title, description, and shop now button",
+    "group": "Content",
+    "arch_type": "headless",
+    "region_definitions": [],
+    "attribute_definition_groups": [
+        {
+            "id": "popularCategory",
+            "name": "Category Card",
+            "description": "Displays a single category card with image, title, description, and shop now button",
+            "attribute_definitions": [
+                {
+                    "id": "category",
+                    "name": "Category",
+                    "type": "category",
+                    "required": false,
+                    "description": "Select a category to display"
+                },
+                {
+                    "id": "labelPosition",
+                    "name": "Label Position",
+                    "type": "enum",
+                    "required": false,
+                    "description": "Field: labelPosition",
+                    "values": ["overlay", "above", "below"],
+                    "default_value": "overlay"
+                },
+                {
+                    "id": "imageShape",
+                    "name": "Image Shape",
+                    "type": "enum",
+                    "required": false,
+                    "description": "Field: imageShape",
+                    "values": ["default", "circle"],
+                    "default_value": "default"
+                },
+                {
+                    "id": "imageFit",
+                    "name": "Image Fit",
+                    "type": "enum",
+                    "required": false,
+                    "description": "Field: imageFit",
+                    "values": ["cover", "contain"],
+                    "default_value": "cover"
+                }
+            ]
+        }
+    ]
+}

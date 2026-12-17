@@ -1,0 +1,74 @@
+{
+    "footer": {
+        "links": {
+            "storeLocator": "Trova negozio"
+        }
+    },
+    "storeLocator": {
+        "selection": {
+            "unknown": "Il risultato non è stato confermato. Riprova per verificare la preferenza attuale.",
+            "clearing": "Rimozione del negozio preferito…",
+            "saving": "Salvataggio del negozio…",
+            "error": "Impossibile salvare il negozio. Il negozio precedente è rimasto invariato. Riprova.",
+            "retry": "Riprova",
+            "checking": "Verifica del negozio preferito…"
+        },
+        "title": "Trova un negozio",
+        "description": "Cerchi negozi per paese e codice postale o utilizzi la Sua posizione attuale.",
+        "form": {
+            "searchFormAriaLabel": "Modulo di ricerca negozi",
+            "countryLabel": "Paese",
+            "selectCountry": "Selezioni un paese",
+            "selectCountryValidation": "Selezioni un paese.",
+            "postalCodeLabel": "Codice postale",
+            "postalCodePlaceholder": "Inserisca il codice postale",
+            "postalCodeValidation": "Inserisca un codice postale.",
+            "findButton": "Trova",
+            "or": "Oppure",
+            "useMyLocationButton": "Usa la mia posizione"
+        },
+        "trigger": {
+            "ariaLabel": "Trova un negozio",
+            "openAriaLabel": "Apri Trova un negozio",
+            "chooseAriaLabel": "Scegli un negozio",
+            "selectedAriaLabel": "Cambia il tuo negozio: {{storeName}}, {{postalCode}}",
+            "selectedWithoutPostalAriaLabel": "Cambia il tuo negozio: {{storeName}}"
+        },
+        "homePrompt": {
+            "title": "Scegli il tuo negozio",
+            "description": "Scelga un negozio preferito per salvarlo. Può modificarlo in qualsiasi momento.",
+            "open": "Scegli un negozio",
+            "dismiss": "Non ora"
+        },
+        "sheet": {
+            "closeAriaLabel": "Chiudi localizzatore negozi"
+        },
+        "list": {
+            "geoError": "Per utilizzare la Sua posizione, abiliti la condivisione della posizione.",
+            "noResults": "Spiacenti, non ci sono negozi in questa area.",
+            "statusInput": "Visualizzazione negozi entro {{distanceText}} da {{postal}} in {{countryName}}",
+            "statusLocation": "Visualizzazione negozi vicino alla Sua posizione",
+            "loadMoreButton": "Carica altri",
+            "fetchError": "Qualcosa è andato storto. Riprovi!"
+        },
+        "details": {
+            "phoneLabel": "Telefono:",
+            "emailLabel": "Email:",
+            "storeDetailsTitle": "Dettagli negozio",
+            "storeHoursTitle": "Orari del negozio",
+            "distanceAway": "{{distance}} {{unit}} di distanza"
+        },
+        "address": {
+            "multilineFormat": "{{address1}}\n{{city}}, {{stateCode}} {{postalCode}}",
+            "singleLineFormat": "{{address1}}, {{city}}, {{stateCode}} {{postalCode}}"
+        },
+        "degraded": {
+            "title": "Le informazioni specifiche del negozio non sono disponibili.",
+            "transient": "Puoi continuare a sfogliare i prodotti. Prezzi, disponibilità e checkout non sono disponibili finché non potremo confermare il tuo negozio. Carrello e negozio salvato restano invariati.",
+            "conflict": "Le impostazioni del tuo negozio richiedono attenzione. Puoi continuare a sfogliare i prodotti, ma prezzi, disponibilità e checkout non sono disponibili. Riprovare non modificherà il negozio né il carrello.",
+            "pendingConfirmation": "Un cambio di negozio è in attesa della tua conferma. Puoi continuare a sfogliare i prodotti, ma prezzi, disponibilità e checkout non sono disponibili. Riprovare non confermerà la modifica.",
+            "retry": "Riprova",
+            "retryWait": "Riprova tra {{wait}}"
+        }
+    }
+}

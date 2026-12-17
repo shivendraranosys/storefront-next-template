@@ -1,0 +1,74 @@
+{
+    "footer": {
+        "links": {
+            "storeLocator": "Store Locator"
+        }
+    },
+    "storeLocator": {
+        "selection": {
+            "unknown": "Het resultaat kon niet worden bevestigd. Probeer opnieuw om je huidige voorkeur te controleren.",
+            "clearing": "Je voorkeurswinkel verwijderen…",
+            "saving": "Winkel opslaan…",
+            "error": "De winkel kon niet worden opgeslagen. Je vorige winkel is ongewijzigd. Probeer het opnieuw.",
+            "retry": "Opnieuw proberen",
+            "checking": "Je voorkeurswinkel controleren…"
+        },
+        "title": "Find a Store",
+        "description": "Search for stores by country and postal code or use your current location.",
+        "form": {
+            "searchFormAriaLabel": "Store search form",
+            "countryLabel": "Country",
+            "selectCountry": "Select a country",
+            "selectCountryValidation": "Select a country.",
+            "postalCodeLabel": "Postal Code",
+            "postalCodePlaceholder": "Enter postal code",
+            "postalCodeValidation": "Enter a postal code.",
+            "findButton": "Find",
+            "or": "Or",
+            "useMyLocationButton": "Use My Location"
+        },
+        "trigger": {
+            "ariaLabel": "Find a Store",
+            "openAriaLabel": "Open Find a Store",
+            "chooseAriaLabel": "Kies een winkel",
+            "selectedAriaLabel": "Wijzig uw winkel: {{storeName}}, {{postalCode}}",
+            "selectedWithoutPostalAriaLabel": "Wijzig uw winkel: {{storeName}}"
+        },
+        "homePrompt": {
+            "title": "Kies uw winkel",
+            "description": "Kies een voorkeurswinkel om deze op te slaan. Je kunt deze op elk moment wijzigen.",
+            "open": "Kies een winkel",
+            "dismiss": "Niet nu"
+        },
+        "sheet": {
+            "closeAriaLabel": "Close store locator"
+        },
+        "list": {
+            "geoError": "To use your location, enable location sharing.",
+            "noResults": "Sorry, there are no locations in this area.",
+            "statusInput": "Viewing stores within {{distanceText}} of {{postal}} in {{countryName}}",
+            "statusLocation": "Viewing stores near your location",
+            "loadMoreButton": "Load More",
+            "fetchError": "Something went wrong. Try again!"
+        },
+        "details": {
+            "phoneLabel": "Phone:",
+            "emailLabel": "Email:",
+            "storeDetailsTitle": "Store Details",
+            "storeHoursTitle": "Store Hours",
+            "distanceAway": "{{distance}} {{unit}} away"
+        },
+        "address": {
+            "multilineFormat": "{{address1}}\n{{city}}, {{stateCode}} {{postalCode}}",
+            "singleLineFormat": "{{address1}}, {{city}}, {{stateCode}} {{postalCode}}"
+        },
+        "degraded": {
+            "title": "Winkelspecifieke informatie is niet beschikbaar.",
+            "transient": "Je kunt producten blijven bekijken. Prijzen, beschikbaarheid en afrekenen zijn niet beschikbaar totdat we je winkel kunnen bevestigen. Je winkelwagen en opgeslagen winkel blijven ongewijzigd.",
+            "conflict": "Je winkelinstellingen vragen aandacht. Je kunt producten blijven bekijken, maar prijzen, beschikbaarheid en afrekenen zijn niet beschikbaar. Opnieuw proberen wijzigt je winkel of winkelwagen niet.",
+            "pendingConfirmation": "Een winkelwijziging wacht op je bevestiging. Je kunt producten blijven bekijken, maar prijzen, beschikbaarheid en afrekenen zijn niet beschikbaar. Opnieuw proberen bevestigt de wijziging niet.",
+            "retry": "Opnieuw proberen",
+            "retryWait": "Probeer het opnieuw over {{wait}}"
+        }
+    }
+}
